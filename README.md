@@ -1,7 +1,7 @@
 # 🚗 Obstacle Avoiding Car using Arduino Nano & Ultrasonic Sensor
 
 An **autonomous obstacle avoiding robotic car** built using **Arduino Nano**, **L293D motor driver IC**, **HC-SR04 ultrasonic sensor**, and a **9g servo motor**.  
-The robot continuously scans its surroundings, detects obstacles in front of it, and intelligently changes direction to avoid collisions.
+The robot measures distance ahead and scans left and right when an obstacle is detected within 15 cm, then turns toward the clearer side.
 
 This project demonstrates **sensor-based autonomous navigation**, **real-time decision making**, and **motor control using embedded systems**.
 
@@ -37,8 +37,8 @@ This project demonstrates **sensor-based autonomous navigation**, **real-time de
 ![Obstacle Avoiding Car Circuit Diagram](circuit/Obstacle_Avoiding_Car_Circuit.png)
 
 **Key Connections:**
-- HC-SR04 TRIG & ECHO → Arduino analog pins (defined in code)  
-- Servo signal pin → Arduino PWM pin (defined in code)  
+- HC-SR04 TRIG → A0; ECHO → A1 (used as digital pins)  
+- Servo signal → D10  
 - L293D motor inputs → Arduino digital pins (defined in code)
 - Motor supply → External 9V battery  
 - Common GND shared between Arduino, sensors, and motor drivers  
@@ -64,23 +64,23 @@ This project demonstrates **sensor-based autonomous navigation**, **real-time de
 #define backLeft2 9
 
 // Ultrasonic Sensor Pins
-#define trigPin 10
-#define echoPin 11
+#define TRIG_PIN A0
+#define ECHO_PIN A1
 
 // Servo Motor Pin
-#define servoPin 12
+myservo.attach(10);
 ```
 
 The complete source code is available here:  
-📂 `code/Obstacle_avoiding_car.ino`
+📂 [Obstacle_avoiding_car.ino](Code/Obstacle_avoiding_car.ino)
 
 ---
 
 ## 🚀 Working Principle
 
 1. Ultrasonic sensor measures distance ahead  
-2. If obstacle distance is below threshold:
-   - Robot stops
+2. If an obstacle is within 15 cm:
+   - Robot stops and briefly reverses
    - Servo rotates sensor left and right
    - Distances are compared  
 3. Robot turns towards the direction with maximum clearance  
@@ -109,6 +109,10 @@ The complete source code is available here:
 
 ## 🎥 Project Demo Video
 
+![Obstacle avoiding car driving demo, full 31-second source video converted to a GIF](images/Obstacle.gif)
+
+The GIF covers the entire demo at a reduced frame rate and resolution. The original video is available below.
+
 🔗 **Click here to watch the Obstacle Avoiding Car demo:**  
 [Google Drive – Project Demo Video](https://drive.google.com/file/d/1O48HRwB14kjW6w8r0fAAk2EvMX_XK28R/view?usp=sharing)
 
@@ -136,7 +140,7 @@ The complete source code is available here:
 
 ## 📜 License
 
-This project is licensed under the **MIT License** — feel free to use, modify, and distribute.
+This project is licensed under the [MIT License](LICENSE.txt) — feel free to use, modify, and distribute.
 
 ---
 
